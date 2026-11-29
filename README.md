@@ -1,4 +1,4 @@
-# Retail-Sales-Customer-Analytics-SQL
+# Retail Sales & Customer Analytics-PostgreSQL
 
 
 # 🛒 Retail Sales & Customer Analytics using SQL
