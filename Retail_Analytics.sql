@@ -1,7 +1,4 @@
 -- Set B: Retail Sales & Customer Analytics
--- MySQL-compatible schema and sample data.
-CREATE DATABASE IF NOT EXISTS retail_analytics;
-USE retail_analytics;
 
 CREATE TABLE Customers (
   customer_id INT PRIMARY KEY,
