@@ -90,6 +90,8 @@ Retail-Sales-Customer-Analytics-SQL/
 │
 ├── Retail_Analytics.sql
 │
+├── ER_Diagram/
+    ├── Retail_Analytics_ER_Diagram.png
 └── Screenshots/
     ├── Database_Schema.png
     ├── Sales_Analysis.png
