@@ -88,7 +88,7 @@ Retail-Sales-Customer-Analytics-SQL/
 │
 ├── README.md
 │
-├── Retail_Analytics.sql.sql
+├── Retail_Analytics.sql
 │
 └── Screenshots/
     ├── Database_Schema.png
