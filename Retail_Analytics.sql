@@ -327,25 +327,62 @@ ON e.employee_id = o.employee_id
 GROUP BY e.Employee_ID, e.employee_name
 ORDER BY employee_id;
 
--- Q11. Window function – ranking (4 marks) 
--- Rank products within each category by net revenue from delivered orders, highest first. Show 
--- category, product_name, net revenue, and rank. Products with no delivered sales should still be 
--- eligible to appear with zero revenue. 
+
+-- Q11. Window function – ranking (4 marks)
+-- Rank products within each category by net revenue from delivered orders.
+-- Products with no delivered sales should appear with zero revenue.
 --SOLUTION:
 
-SELECT p.category, p.product_name,
-COALESCE (Round(SUM (oi.quantity * oi.unit_price_at_sale *(1 - oi.discount_rate)),2),0) AS Net_Revenue,
-RANK() OVER(PARTITION BY p.category
-ORDER BY COALESCE (ROUND(SUM (oi.quantity * oi.unit_price_at_sale *(1 - oi.discount_rate)),2),0) DESC) AS Product_Rank
+SELECT
+    p.category,
+    p.product_name,
+
+    COALESCE(
+        ROUND(
+            SUM(
+                CASE
+                    WHEN o.order_id IS NOT NULL THEN
+                        oi.quantity * oi.unit_price_at_sale
+                        * (1 - oi.discount_rate)
+                    ELSE 0
+                END
+            ), 2
+        ), 0
+    ) AS net_revenue,
+
+    RANK() OVER (
+        PARTITION BY p.category
+        ORDER BY
+            COALESCE(
+                SUM(
+                    CASE
+                        WHEN o.order_id IS NOT NULL THEN
+                            oi.quantity * oi.unit_price_at_sale
+                            * (1 - oi.discount_rate)
+                        ELSE 0
+                    END
+                ), 0
+            ) DESC
+    ) AS product_rank
+
 FROM products p
+
 LEFT JOIN order_items oi
-ON p.product_id = oi.product_id
+    ON p.product_id = oi.product_id
+
 LEFT JOIN orders o
-ON oi.order_id = o.order_id
-AND o.order_status = 'Delivered'
-WHERE oi.order_id IS NULL OR o.order_id IS NOT NULL
-GROUP BY p.category, p.product_name
-ORDER BY Net_Revenue DESC;
+    ON oi.order_id = o.order_id
+    AND o.order_status = 'Delivered'
+
+GROUP BY
+    p.category,
+    p.product_id,
+    p.product_name
+
+ORDER BY
+    p.category,
+    product_rank;
+
 
 -- Q12. Running total (4 marks) 
 -- For each month, calculate delivered-order net revenue and a cumulative running total of revenue 
@@ -408,29 +445,55 @@ SELECT AVG(Net_Revenue)
 FROM Customer_Revenue)
 ORDER BY Net_Revenue DESC;
 
--- Q15. Business insight query (4 marks) 
--- Identify the top three customers by delivered net spend. Show customer name, number of delivered 
--- orders, net spend, and each customer's percentage contribution to total delivered net revenue. 
 
-# SOLUTION:
+-- Q15. Business insight query (4 marks)
+-- Identify the top three customers by delivered net spend.
+-- Contribution is calculated against total delivered net revenue
+-- across all customers with delivered purchases.
+--SOLUTION:
+
+WITH CustomerSpend AS (
+    SELECT
+        c.customer_id,
+        c.customer_name,
+
+        COUNT(DISTINCT o.order_id) AS delivered_orders,
+
+        SUM(
+            oi.quantity
+            * oi.unit_price_at_sale
+            * (1 - oi.discount_rate)
+        ) AS net_spend
+
+    FROM customers c
+
+    INNER JOIN orders o
+        ON c.customer_id = o.customer_id
+
+    INNER JOIN order_items oi
+        ON o.order_id = oi.order_id
+
+    WHERE o.order_status = 'Delivered'
+
+    GROUP BY
+        c.customer_id,
+        c.customer_name
+)
 
 SELECT
-customer_name,
-delivered_orders,
-net_spend,
-ROUND(100.0 * net_spend / SUM(net_spend) OVER (),2) AS revenue_contribution_percent
-FROM(SELECT
-c.customer_id,
-c.customer_name,
-COUNT(DISTINCT o.order_id) AS delivered_orders,
-SUM(
-Oi.quantity*oi.unit_price_at_sale*(1 - oi.discount_rate)) AS net_spend
-FROM customers c
-JOIN orders o
-ON c.customer_id = o.customer_id
-JOIN order_items oi
-ON o.order_id = oi.order_id
-WHERE o.order_status = 'Delivered'
-GROUP BY c.customer_id, c.customer_name) AS CustomerSpend
+    customer_name,
+    delivered_orders,
+    ROUND(net_spend, 2) AS net_spend,
+
+    ROUND(
+        100.0 * net_spend /
+        NULLIF(SUM(net_spend) OVER (), 0),
+        2
+    ) AS revenue_contribution_percent
+
+FROM CustomerSpend
+
 ORDER BY net_spend DESC
+
 LIMIT 3;
+
