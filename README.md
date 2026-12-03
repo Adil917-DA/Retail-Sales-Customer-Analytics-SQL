@@ -126,17 +126,17 @@ _Note_: The average net revenue is calculated across customers who have at least
 ```text
 Retail-Sales-Customer-Analytics-SQL/
 │
+├── README.md
+├── Retail_Analytics.sql
+│
 ├── 01_ER_Diagram/
-    ├── Retail_Analytics_ER_Diagram.png
+│   └── Retail_Analytics_ER_Diagram.png
+│
 └── 02_Screenshots/
     ├── Database_Schema.png
     ├── Sales_Analysis.png
     ├── Customer_Analysis.png
     └── Product_Analysis.png
-    │ 
-└── README.md
-│
-├── Retail_Analytics.sql
 ```
 
 ## 🚀 How to Run This Project
