@@ -412,7 +412,7 @@ ORDER BY Net_Revenue DESC;
 -- Identify the top three customers by delivered net spend. Show customer name, number of delivered 
 -- orders, net spend, and each customer's percentage contribution to total delivered net revenue. 
 
-SOLUTION:
+# SOLUTION:
 
 SELECT
 customer_name,
