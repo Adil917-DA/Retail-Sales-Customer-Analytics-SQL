@@ -1,5 +1,6 @@
 # Retail Sales & Customer Analytics-PostgreSQL
 
+Retail Sales & Customer Analytics using PostgreSQL | Revenue Analysis, Customer Behaviour, Product Performance and Business Insights.
 
 # 🛒 Retail Sales & Customer Analytics using SQL
 
@@ -105,17 +106,17 @@ The following business questions are addressed through SQL queries:
 ```text
 Retail-Sales-Customer-Analytics-SQL/
 │
-├── README.md
-│
-├── Retail_Analytics.sql
-│
-├── ER_Diagram/
+├── 01_ER_Diagram/
     ├── Retail_Analytics_ER_Diagram.png
-└── Screenshots/
+└── 02_Screenshots/
     ├── Database_Schema.png
     ├── Sales_Analysis.png
     ├── Customer_Analysis.png
     └── Product_Analysis.png
+    │ 
+└── README.md
+│
+├── Retail_Analytics.sql
 ```
 
 *Note: Update the SQL filename and screenshot names to match the actual files in your repository.*
