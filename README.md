@@ -42,6 +42,23 @@ The database contains six tables:
 | `Order_Items` | Products, quantities, sale prices, and discounts per order |
 | `Returns` | Return dates and reasons linked to orders |
 
+### Entity Relationship Diagram
+
+![Retail Analytics ER Diagram](01_ER_Diagram/Retail_Analytics_ER_Diagram.png)
+
+## Project Screenshots
+
+### 1. Database Schema
+![Database Schema](02_Screenshots/Database_Schema.png)
+
+### 2. Sales Analysis
+![Sales Analysis](02_Screenshots/Sales_Analysis.png)
+
+### 3. Customer Analysis
+![Customer Analysis](02_Screenshots/Customer_Analysis.png)
+
+### 4. Product Analysis
+![Product Analysis](02_Screenshots/Product_Analysis.png)
 
 ## 📚 SQL Concepts & Techniques Used
 
