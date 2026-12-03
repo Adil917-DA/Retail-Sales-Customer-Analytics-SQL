@@ -28,18 +28,32 @@ The project demonstrates how SQL can be used to analyze sales performance, ident
 | pgAdmin | Database administration and query execution |
 | GitHub | Project documentation and version control |
 
+## Database Schema
+
+The database contains six tables:
+
+| Table | Purpose |
+|---|---|
+| `Customers` | Customer details and signup information |
+| `Products` | Product names, categories, prices, and stock |
+| `Employees` | Employee and branch information |
+| `Orders` | Order dates, customers, employees, and status |
+| `Order_Items` | Products, quantities, sale prices, and discounts per order |
+| `Returns` | Return dates and reasons linked to orders |
+
+
 ## 📚 SQL Concepts & Techniques Used
 
 This project demonstrates practical applications of the following SQL concepts:
 
-- **DDL (Data Definition Language):** CREATE, ALTER, DROP
+- **DDL (Data Definition Language):** CREATE
 - **DML (Data Manipulation Language):** INSERT, UPDATE, DELETE
 - **Filtering & Sorting:** WHERE, ORDER BY, LIMIT
 - **Aggregate Functions:** SUM(), AVG(), COUNT(), MIN(), MAX()
 - **Joins:** INNER JOIN, LEFT JOIN
 - **Subqueries:** Nested queries for advanced data retrieval
 - **CTEs:** Common Table Expressions for structured queries
-- **Window Functions:** RANK(), DENSE_RANK(), ROW_NUMBER()
+- **Window Functions:** RANK()
 - **Conditional Logic:** CASE WHEN
 - **Date Functions:** DATE_TRUNC(), EXTRACT(), INTERVAL
 - **Data Analysis:** GROUP BY, HAVING, DISTINCT
@@ -48,16 +62,21 @@ This project demonstrates practical applications of the following SQL concepts:
 
 The following business questions are addressed through SQL queries:
 
-1. What is the overall sales revenue generated?
-2. Which products generate the highest revenue?
-3. What are the top 3 most ordered products?
-4. Who are the highest-spending customers?
-5. What is the total spending of each customer?
-6. What percentage of total revenue does each customer contribute?
-7. How does sales performance change month over month?
-8. Which products contribute the most to overall sales?
-9. How can customer purchasing patterns be identified?
-10. Which products have the highest and lowest sales performance?
+1. Delivered orders within a specified date range.
+2. Delivered orders with customer and employee details.
+3. Category-wise units sold and net revenue.
+4. Customers with at least two delivered orders.
+5. All customers, including those with zero delivered orders.
+6. Products priced above the overall average.
+7. Customers who have never placed a delivered order.
+8. Monthly delivered-order count and net revenue.
+9. Product stock-level classification.
+10. Employee-wise delivered, returned, and cancelled order counts.
+11. Product ranking within each category by delivered net revenue, including products with zero delivered sales.
+12. Monthly delivered net revenue and cumulative running total.
+13. Returned-order details and pre-discount item value.
+14. Customers whose delivered net revenue is above the average customer net revenue.
+15. Top three customers by delivered net spend and their contribution to total delivered net revenue.
 
 ## 💡 Key Analytical Areas
 
@@ -118,6 +137,8 @@ Retail-Sales-Customer-Analytics-SQL/
 5. Execute the SQL statements in the appropriate sequence.
 
 6. Run the analytical queries and review the results.
+
+
 
 ## 📈 Business Value
 
