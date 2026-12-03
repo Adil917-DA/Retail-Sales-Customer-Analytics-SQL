@@ -94,6 +94,9 @@ The following business questions are addressed through SQL queries:
 12. Monthly delivered net revenue and cumulative running total.
 13. Returned-order details and pre-discount item value.
 14. Customers whose delivered net revenue is above the average customer net revenue.
+
+_Note_: The average net revenue is calculated across customers who have at least one delivered purchase, excluding customers with no delivered orders.
+
 15. Top three customers by delivered net spend and their contribution to total delivered net revenue.
 
 ## 💡 Key Analytical Areas
@@ -135,8 +138,6 @@ Retail-Sales-Customer-Analytics-SQL/
 │
 ├── Retail_Analytics.sql
 ```
-
-*Note: Update the SQL filename and screenshot names to match the actual files in your repository.*
 
 ## 🚀 How to Run This Project
 
