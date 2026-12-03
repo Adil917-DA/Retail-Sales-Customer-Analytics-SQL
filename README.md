@@ -6,6 +6,12 @@ This project focuses on analyzing retail sales and customer purchasing behaviour
 
 The project demonstrates how SQL can be used to analyze sales performance, identify top-performing products, understand customer behaviour, and evaluate business performance through data-driven insights.
 
+### 📄 SQL Source Code
+
+The complete SQL script containing database creation, table creation, sample data and analytical queries is available below.
+
+[View SQL Script](./Retail_Analytics.sql)
+
 ## 🎯 Project Objectives
 
 - Analyze overall retail sales and revenue performance.
