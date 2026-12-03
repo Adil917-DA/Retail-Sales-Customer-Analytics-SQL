@@ -1,9 +1,5 @@
-# Retail Sales & Customer Analytics-PostgreSQL
-
-Retail Sales & Customer Analytics using PostgreSQL | Revenue Analysis, Customer Behaviour, Product Performance and Business Insights.
-
 # 🛒 Retail Sales & Customer Analytics using SQL
-
+Retail Sales & Customer Analytics using PostgreSQL | Revenue Analysis, Customer Behaviour, Product Performance and Business Insights.
 ## 📌 Project Overview
 
 This project focuses on analyzing retail sales and customer purchasing behaviour using **PostgreSQL**. The objective is to extract meaningful business insights from retail transaction data by writing SQL queries and applying various analytical techniques.
